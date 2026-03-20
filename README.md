@@ -1,70 +1,192 @@
-# Getting Started with Create React App
+# 🛒 ShopZone — Enterprise React SPA with Redux Toolkit
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)
+![Redux](https://img.shields.io/badge/Redux_Toolkit-2.x-764ABC?style=for-the-badge&logo=redux&logoColor=white)
+![React Router](https://img.shields.io/badge/React_Router-v7-CA4245?style=for-the-badge&logo=react-router&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-Custom_Properties-1572B6?style=for-the-badge&logo=css3&logoColor=white)
 
-## Available Scripts
+> A production-ready e-commerce Single Page Application upgraded from a minimal React app to an enterprise-level frontend architecture using **Redux Toolkit**, advanced filtering, dark/light theming, and performance optimization.
 
-In the project directory, you can run:
+---
 
-### `npm start`
+## 📸 Preview
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+| Home Page | Shop (Dark Mode) | Cart Drawer |
+|---|---|---|
+| Hero section with CTA | Sidebar filters + product grid | Slide-in drawer with totals |
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
 
-### `npm test`
+live at:  https://shopzone-rtk-upgrade.vercel.app/shop
+---
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## ✨ Features
 
-### `npm run build`
+### 🛒 Level 1 — Global Cart Management (Redux)
+- **Redux Toolkit** store with `cartSlice`
+- `addToCart` — adds item or increments quantity if already present
+- `removeFromCart` — removes item entirely
+- `increaseQuantity` / `decreaseQuantity` — per-item quantity control
+- `clearCart` — empties the entire cart
+- Slide-in **Cart Drawer** with:
+  - Item thumbnails, quantity controls, subtotals
+  - Free shipping on orders over $100
+  - Grand total calculation
+  - Checkout button
+- Animated **cart badge** on Navbar updating in real-time
+- **No Context API** — all state via `useSelector` / `useDispatch`
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### 🔍 Level 2 — Advanced Filtering System (Redux)
+- `filterSlice` driving all filter state globally
+- **Category filter** — All, Electronics, Clothing, Groceries, Beauty, Sports, Furniture
+- **Price range** — dual min/max sliders with live display
+- **Search** — real-time title/description keyword search
+- **Sort** — Default, Price Low→High, Price High→Low, Best Rated
+- **Reset Filters** — one-click restore to defaults
+- **Empty state** shown when no products match
+- UI updates **instantly** with zero full re-renders
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### 🌙 Level 3 — Theme & Performance Optimization
+- **Dark / Light mode toggle** in Navbar (🌙 / ☀️)
+- Theme persisted in `localStorage` — survives page refresh
+- CSS custom properties (`--bg-primary`, `--text-primary`, etc.) driven by `data-theme` attribute
+- `useMemo` for filtered product computation (only recalculates when deps change)
+- `useCallback` on all event handlers to prevent unnecessary re-renders
+- Lazy image loading (`loading="lazy"`) on all product cards
+- Custom hooks abstracting all Redux logic from UI components
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+---
 
-### `npm run eject`
+## 🧱 Tech Stack
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+| Layer | Technology |
+|---|---|
+| UI Framework | React 19 — Functional Components + Hooks |
+| State Management | Redux Toolkit 2.x + React-Redux |
+| Routing | React Router DOM v7 |
+| Styling | Vanilla CSS with CSS Custom Properties |
+| Product Data | 30 mock products + DummyJSON REST API |
+| Typography | Google Fonts — Inter |
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+---
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## 📁 Folder Structure
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```
+src/
+├── app/
+│    └── store.js                 # Redux store (combines all slices)
+│
+├── features/
+│    ├── cart/
+│    │    └── cartSlice.js         # Cart state + actions + selectors
+│    ├── filters/
+│    │    └── filterSlice.js       # Filter/sort/search state + actions
+│    └── theme/
+│         └── themeSlice.js       # Dark/Light theme + localStorage sync
+│
+├── components/
+│    ├── Navbar.jsx                # Sticky nav, theme toggle, cart badge
+│    ├── ProductCard.jsx           # Product tile, Add to Cart, rating stars
+│    ├── ProductList.jsx           # useMemo-filtered product grid
+│    ├── FiltersSidebar.jsx        # Category, price, search, sort, reset
+│    └── Cart.jsx                 # Slide-in drawer with quantity controls
+│
+├── pages/
+│    ├── Home.jsx                 # Hero landing page + feature cards
+│    ├── Shop.jsx                 # Sidebar + ProductList layout
+│    ├── ProductDetails.jsx       # Single product, fetched from API
+│    └── Contact.jsx              # Contact info
+│
+├── hooks/
+│    └── customHooks.js           # useCart, useFilteredProducts, useTheme
+│
+├── utils/
+│    └── products.js              # 30 mock products across 6 categories
+│
+└── index.css                     # Design system — CSS tokens, animations
+```
 
-## Learn More
+---
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## 🚀 Getting Started
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Prerequisites
+- **Node.js** ≥ 18
+- **npm** ≥ 9
 
-### Code Splitting
+### Installation & Run
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+```bash
+# 1. Clone the repository
+git clone https://github.com/abhay-chayal/shopzone-rtk-upgrade.git
+cd shopzone-rtk-upgrade
 
-### Analyzing the Bundle Size
+# 2. Install dependencies
+npm install
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+# 3. Start the development server
+npm start
+```
 
-### Making a Progressive Web App
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+### Production Build
 
-### Advanced Configuration
+```bash
+npm run build
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+---
 
-### Deployment
+## 🏗️ Architecture Highlights
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+### Redux Store Structure
+```
+store
+├── cart    → items[], isOpen
+├── filters → selectedCategory, minPrice, maxPrice, searchQuery, sortBy
+└── theme   → mode ('light' | 'dark')
+```
 
-### `npm run build` fails to minify
+### Custom Hooks Pattern
+All Redux interaction is abstracted into custom hooks — UI components never import slice actions directly:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+```js
+// useCart — encapsulates cart dispatch helpers
+const { items, count, total, addToCart, removeFromCart } = useCart();
+
+// useFilteredProducts — returns useMemo-computed list + filter dispatchers
+const { filteredProducts, setCategory, setPriceRange } = useFilteredProducts(products);
+
+// useTheme — returns mode + toggle
+const { isDark, toggleTheme } = useTheme();
+```
+
+### Theme System
+The `data-theme` attribute on the root `<div>` drives all CSS custom property overrides:
+
+```css
+:root               { --bg-primary: #f8f9fc; --text-primary: #0f172a; }
+[data-theme="dark"] { --bg-primary: #0b0f1a; --text-primary: #f1f5f9; }
+```
+
+Switching theme requires **zero component re-renders** beyond the root element.
+
+---
+
+## 🧠 Key Engineering Decisions
+
+| Decision | Reason |
+|---|---|
+| Redux Toolkit over Context API | Scales cleanly across components, no prop drilling, DevTools support |
+| `useMemo` in `useFilteredProducts` | Filtered array recomputed only when products or any filter dep changes |
+| `useCallback` on all handlers | Prevents child re-renders when parent state updates |
+| CSS Custom Properties for theming | No Tailwind dependency, instant switching via single attribute |
+| Mock product data in `utils/products.js` | Enables instant client-side filtering without API latency |
+| Custom hooks layer | Keeps UI components clean; Redux logic fully decoupled from JSX |
+
+---
+
+## 📄 License
+
+MIT © [Abhay Chayal](https://github.com/abhay-chayal)
