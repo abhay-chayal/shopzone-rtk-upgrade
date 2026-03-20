@@ -1,30 +1,22 @@
-import { useEffect, useState } from "react";
-import ProductCard from "../components/ProductCard";
-import { fetchProducts } from "../services/productService";
+import { mockProducts } from "../utils/products";
+import FiltersSidebar from "../components/FiltersSidebar";
+import ProductList from "../components/ProductList";
 
+/**
+ * Shop Page — main shopping view.
+ * Layout: FiltersSidebar (left) + ProductList grid (right).
+ * Mock products are passed down; filtering is handled inside ProductList via Redux.
+ */
 const Shop = () => {
-  const [products, setProducts] = useState([]);
-
-  useEffect(() => {
-    fetchProducts().then(setProducts);
-  }, []);
-
   return (
-    <div style={styles.grid}>
-      {products.map((product) => (
-        <ProductCard key={product.id} product={product} />
-      ))}
+    <div className="shop-layout">
+      {/* Left: Filters */}
+      <FiltersSidebar products={mockProducts} />
+
+      {/* Right: Product grid */}
+      <ProductList products={mockProducts} />
     </div>
   );
-};
-
-const styles = {
-  grid: {
-    display: "grid",
-    gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
-    gap: "20px",
-    padding: "20px",
-  },
 };
 
 export default Shop;
